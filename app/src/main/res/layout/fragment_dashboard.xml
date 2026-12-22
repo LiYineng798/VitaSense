@@ -55,6 +55,7 @@
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/healthCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -88,7 +89,19 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="10dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/quickMoodButton" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="@string/dashboard_quick_mood" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/calmButton" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="10dp"
+                android:layout_height="wrap_content" android:text="Calm space" />
+        </LinearLayout>
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/trendCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -118,14 +131,6 @@
                     android:orientation="horizontal" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/quickMoodButton"
-            style="?attr/materialButtonOutlinedStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="@string/dashboard_quick_mood" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/familySummaryCard"

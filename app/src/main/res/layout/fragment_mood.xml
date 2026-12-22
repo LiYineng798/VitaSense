@@ -19,6 +19,17 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="10dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/journalButton" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="Journal" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/calmButton" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="10dp"
+                android:layout_height="wrap_content" android:text="Calm space" />
+        </LinearLayout>
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

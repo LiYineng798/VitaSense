@@ -45,6 +45,10 @@ class AssessmentFragment : Fragment() {
                     binding.scoreBreakdown.text = state.scoreBreakdown
                     binding.explanationText.text = state.explanation
                     binding.suggestionText.text = state.suggestion
+                    val column = binding.emptyHint.parent as ViewGroup
+                    for (i in column.indexOfChild(binding.emptyHint) + 1 until column.childCount) {
+                        column.getChildAt(i).visibility = if (state.empty) View.GONE else View.VISIBLE
+                    }
                     binding.emptyHint.visibility = if (state.empty) View.VISIBLE else View.GONE
                 }
             }

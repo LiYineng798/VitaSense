@@ -57,4 +57,10 @@
     <fragment android:id="@+id/familySafetyFragment" android:name="org.wit.vitasense.ui.family.FamilySafetyFragment" android:label="Family Support &amp; Trusted Contacts" />
     <fragment android:id="@+id/weeklyReportsFragment" android:name="org.wit.vitasense.ui.reports.WeeklyReportsFragment" android:label="Weekly Reports" />
     <fragment android:id="@+id/remindersFragment" android:name="org.wit.vitasense.ui.reminders.RemindersFragment" android:label="Reminders &amp; Widget" />
+    <fragment android:id="@+id/healthDataFragment" android:name="org.wit.vitasense.ui.daily.HealthDataFragment" android:label="Health data" />
+    <fragment android:id="@+id/journalFragment" android:name="org.wit.vitasense.ui.daily.JournalFragment" android:label="Journal" />
+    <fragment android:id="@+id/sleepFragment" android:name="org.wit.vitasense.ui.daily.SleepFragment" android:label="Sleep" />
+    <fragment android:id="@+id/experimentsFragment" android:name="org.wit.vitasense.ui.daily.ExperimentsFragment" android:label="Experiments" />
+    <fragment android:id="@+id/calmFragment" android:name="org.wit.vitasense.ui.daily.CalmFragment" android:label="Calm space" />
+    <fragment android:id="@+id/privacyFragment" android:name="org.wit.vitasense.ui.daily.PrivacyFragment" android:label="Privacy" />
 </navigation>

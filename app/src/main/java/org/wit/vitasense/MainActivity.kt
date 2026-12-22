@@ -52,6 +52,36 @@ class MainActivity : AppCompatActivity(), TopLevelNavigator {
         resources.getDimension(R.dimen.vs_bottom_tab_indicator_vertical_inset)
     }
 
+    private var unlocked = false
+    private var verifying = false
+    private val verify = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) {
+        verifying = false
+        unlocked = it.resultCode == RESULT_OK
+        if (unlocked) binding.main.visibility = android.view.View.VISIBLE else finish()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val privacy = (application as VitaSenseApplication).appContainer.privacy
+        if (privacy.enabled("lock") && !unlocked && !verifying) {
+            binding.main.visibility = android.view.View.INVISIBLE
+            val keyguard = getSystemService(android.app.KeyguardManager::class.java)
+            val intent = keyguard.createConfirmDeviceCredentialIntent("VitaSense", null)
+            if (intent == null) {
+                privacy.set("lock", false)
+                binding.main.visibility = android.view.View.VISIBLE
+            } else {
+                verifying = true
+                verify.launch(intent)
+            }
+        }
+    }
+
+    override fun onStop() {
+        if (!isChangingConfigurations) unlocked = false
+        super.onStop()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val appContainer = (application as VitaSenseApplication).appContainer
         runBlocking {
@@ -66,6 +96,7 @@ class MainActivity : AppCompatActivity(), TopLevelNavigator {
             }
         }
 
+        if (appContainer.privacy.enabled("secure")) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -205,7 +236,7 @@ class MainActivity : AppCompatActivity(), TopLevelNavigator {
         val contentRoot =
             navHostFragment.childFragmentManager.primaryNavigationFragment?.view as? ViewGroup ?: return
 
-        contentRoot.clipToPadding = false
+        contentRoot.clipToPadding = contentRoot is org.wit.vitasense.ui.navigation.OverlayAwareScrollView
         contentRoot.updatePadding(bottom = currentContentBottomInsetPx)
     }
 

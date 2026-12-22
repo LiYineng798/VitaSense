@@ -1,5 +1,10 @@
 <resources>
     <style name="Base.Theme.VitaSense" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorSurfaceContainerHigh">?attr/colorSurface</item>
+        <item name="colorOnSurface">?android:attr/textColorPrimary</item>
+        <item name="colorSecondaryContainer">?attr/vsColorPrimarySoft</item>
+        <item name="colorOnSecondaryContainer">?attr/vsColorPrimaryStrong</item>
+        <item name="colorSurfaceContainerHighest">?attr/vsColorSurfaceAlt</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.VitaSense.Medium</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.VitaSense.Large</item>
     </style>

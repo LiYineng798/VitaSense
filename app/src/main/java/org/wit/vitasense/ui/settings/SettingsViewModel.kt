@@ -115,7 +115,7 @@ class SettingsViewModel(
     fun clearAllData() {
         modelScope.launch {
             healthRepository.clearAllData()
-            _events.emit(UiEvent.Message("All local data has been deleted."))
+            _events.emit(UiEvent.Message("Local health and journal data cleared."))
         }
     }
 

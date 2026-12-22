@@ -31,6 +31,9 @@ interface SleepRecordDao {
     @Query("SELECT DISTINCT date FROM sleep_records WHERE deletedAt IS NULL ORDER BY date ASC")
     suspend fun getDistinctDates(): List<String>
 
+    @Query("DELETE FROM sleep_records WHERE sourceBatchId LIKE 'demo-%'")
+    suspend fun clearDemo()
+
     @Query("DELETE FROM sleep_records")
     suspend fun clear()
 }

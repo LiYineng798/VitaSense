@@ -48,6 +48,15 @@ interface HeartRateRawSampleDao {
     @Query("SELECT DISTINCT date FROM heart_rate_raw_samples ORDER BY date ASC")
     suspend fun getDistinctDates(): List<String>
 
+    @Query("SELECT EXISTS(SELECT 1 FROM heart_rate_raw_samples WHERE sourceBatchId NOT LIKE 'demo-%')")
+    suspend fun hasPersonal(): Boolean
+
+    @Query("DELETE FROM heart_rate_raw_samples WHERE sourceBatchId LIKE 'demo-%'")
+    suspend fun clearDemo()
+
+    @Query("SELECT DISTINCT sampleTimestamp FROM heart_rate_raw_samples WHERE sampleTimestamp BETWEEN :start AND :end")
+    suspend fun timestamps(start: Long, end: Long): List<Long>
+
     @Query("DELETE FROM heart_rate_raw_samples")
     suspend fun clear()
 }

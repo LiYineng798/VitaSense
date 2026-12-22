@@ -18,6 +18,12 @@ interface ImportLogDao {
     @Query("SELECT * FROM import_logs ORDER BY importedAt DESC LIMIT 1")
     fun observeLatest(): Flow<ImportLogEntity?>
 
+    @Query("DELETE FROM import_logs WHERE batchId LIKE 'demo-%'")
+    suspend fun clearDemo()
+
+    @Query("SELECT * FROM import_logs ORDER BY importedAt DESC LIMIT 6")
+    suspend fun recent(): List<ImportLogEntity>
+
     @Query("DELETE FROM import_logs")
     suspend fun clear()
 }

@@ -20,6 +20,17 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="10dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sleepButton" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="Sleep" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/experimentsButton" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="10dp"
+                android:layout_height="wrap_content" android:text="Experiments" />
+        </LinearLayout>
         <com.google.android.material.button.MaterialButton android:id="@+id/insightsButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AI Health Insights" />
 
         <TextView
@@ -69,6 +80,9 @@
             android:text="@string/trends_empty_hint"
             android:textColor="?android:attr/textColorSecondary" />
 
+        <LinearLayout android:id="@+id/partialReadings" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+
         <LinearLayout
             android:id="@+id/weekSection"
             android:layout_width="match_parent"
@@ -100,13 +114,6 @@
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/trends_week_signals_caption"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="13sp" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -132,7 +139,7 @@
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
-                                    android:text="HRV"
+                                    android:text="Est. HRV"
                                     android:textColor="?android:attr/textColorSecondary"
                                     android:textSize="12sp" />
 
@@ -258,13 +265,6 @@
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/trends_week_stories_caption"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="13sp" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/weeklyDetailRecyclerView"
@@ -310,13 +310,6 @@
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/trends_month_chart_caption"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="13sp" />
 
                     <org.wit.vitasense.ui.trends.MonthlyInsightChartView
                         android:id="@+id/monthlyInsightChartView"
@@ -350,13 +343,6 @@
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/trends_month_weekly_caption"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="13sp" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/weeklyAggregateRecyclerView"
@@ -419,13 +405,6 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/trends_month_insights_caption"
-                android:textColor="?android:attr/textColorSecondary"
-                android:textSize="13sp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/insightCardOne"

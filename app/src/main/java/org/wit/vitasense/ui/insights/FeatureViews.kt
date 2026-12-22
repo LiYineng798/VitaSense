@@ -19,7 +19,7 @@ fun LinearLayout.card(title: String, body: String): LinearLayout {
         if (bold) { setTypeface(typeface, android.graphics.Typeface.BOLD); isAccessibilityHeading = true }
         setPadding(0, 8, 0, 8); setTextIsSelectable(true)
     }
-    box.addView(text(title, 18f, true)); box.addView(text(body, 15f, false)); card.addView(box)
+    box.addView(text(title, 18f, true)); if (body.isNotEmpty()) box.addView(text(body, 15f, false)); card.addView(box)
     addView(card, LinearLayout.LayoutParams(-1,-2).apply { topMargin = (12 * resources.displayMetrics.density).toInt() })
     return box
 }

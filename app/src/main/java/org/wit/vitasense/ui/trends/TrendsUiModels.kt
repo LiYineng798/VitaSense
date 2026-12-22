@@ -117,6 +117,7 @@ data class TrendsScreenState(
     val hrvChartModel: TrendChartModel = TrendChartModel.Empty,
     val anomalyChartModel: TrendChartModel = TrendChartModel.Empty,
     val heartRateChartModel: TrendChartModel = TrendChartModel.Empty,
+    val partial: List<TrendSummaryItem> = emptyList(),
     val weekOverview: WeeklyOverviewModel? = null,
     val monthOverview: MonthlyInsightModel? = null,
     val empty: Boolean = true,

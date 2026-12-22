@@ -15,7 +15,10 @@ object TrendsUiMapper {
             return TrendsScreenState(selectedRange = range)
         }
 
-        val snapshots = visibleItems.map { it.toDaySnapshot() }
+        val (complete, partial) = visibleItems.partition {
+            it.sleepMinutes != null && it.avgHeartRate != null && it.rmssd != null && it.restingHeartRate != null
+        }
+        val snapshots = complete.map { it.toDaySnapshot() }
 
         return TrendsScreenState(
             selectedRange = range,
@@ -28,14 +31,15 @@ object TrendsUiMapper {
             hrvChartModel = TrendChartModelFactory.build(visibleItems, range, TrendChartMetric.HRV),
             anomalyChartModel = TrendChartModelFactory.build(visibleItems, range, TrendChartMetric.ANOMALY),
             heartRateChartModel = TrendChartModelFactory.build(visibleItems, range, TrendChartMetric.HEART_RATE),
+            partial = partial,
             weekOverview =
-                if (range == TimeRange.DAYS_7) {
+                if (range == TimeRange.DAYS_7 && snapshots.isNotEmpty()) {
                     WeeklyComparisonFactory.buildOverview(snapshots)
                 } else {
                     null
                 },
             monthOverview =
-                if (range == TimeRange.DAYS_30) {
+                if (range == TimeRange.DAYS_30 && snapshots.isNotEmpty()) {
                     MonthlyInsightFactory.buildOverview(snapshots, range.days)
                 } else {
                     null
@@ -45,10 +49,10 @@ object TrendsUiMapper {
     }
 
     private fun TrendSummaryItem.toDaySnapshot(): TrendDaySnapshot {
-        val sleepHours = (sleepMinutes ?: 0) / 60f
-        val averageHeartRateValue = avgHeartRate?.toFloat() ?: baselineAvgHeartRate?.toFloat() ?: 0f
-        val restingHeartRateValue = restingHeartRate?.toFloat() ?: averageHeartRateValue
-        val hrvValue = rmssd?.toFloat() ?: baselineRmssd?.toFloat() ?: 0f
+        val sleepHours = requireNotNull(sleepMinutes) / 60f
+        val averageHeartRateValue = requireNotNull(avgHeartRate).toFloat()
+        val restingHeartRateValue = requireNotNull(restingHeartRate).toFloat()
+        val hrvValue = requireNotNull(rmssd).toFloat()
 
         return TrendDaySnapshot(
             date = date,

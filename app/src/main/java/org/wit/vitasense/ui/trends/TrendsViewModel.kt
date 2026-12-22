@@ -68,7 +68,7 @@ class TrendsViewModel(
         range: TimeRange,
     ): String {
         if (risks.isEmpty()) {
-            return "No risk insight for the last ${range.days} days yet."
+            return ""
         }
 
         val latestLabel = risks.last().riskLevel.toRiskLabel()

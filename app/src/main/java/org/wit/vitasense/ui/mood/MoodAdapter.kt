@@ -11,6 +11,7 @@ import org.wit.vitasense.model.MoodGroup
 
 class MoodAdapter(
     private val onDeleteClick: (MoodListItem) -> Unit,
+    private val onOpen: (MoodListItem) -> Unit,
 ) : ListAdapter<MoodListItem, MoodAdapter.MoodViewHolder>(MoodDiffCallback()) {
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -18,7 +19,7 @@ class MoodAdapter(
     ): MoodViewHolder =
         MoodViewHolder(
             ItemMoodRecordBinding.inflate(LayoutInflater.from(parent.context), parent, false),
-            onDeleteClick,
+            onDeleteClick, onOpen,
         )
 
     override fun onBindViewHolder(
@@ -31,8 +32,10 @@ class MoodAdapter(
     class MoodViewHolder(
         private val binding: ItemMoodRecordBinding,
         private val onDeleteClick: (MoodListItem) -> Unit,
+    private val onOpen: (MoodListItem) -> Unit,
     ) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: MoodListItem) {
+            binding.root.setOnClickListener { onOpen(item) }
             binding.moodLabel.text = item.moodLabel
             binding.moodDate.text = item.date
             binding.moodGroup.text =

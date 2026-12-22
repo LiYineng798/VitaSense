@@ -30,9 +30,10 @@ class HealthInsightsFragment : Fragment(R.layout.fragment_health_feature) {
                 .setNegativeButton("Cancel", null).setPositiveButton("I consent") { _, _ -> model.explainWithConsent() }.show()
         }
         viewLifecycleOwner.lifecycleScope.launch { viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            model.state.collect { s -> b.progress.isVisible = s.loading; b.statusText.text = s.message
+            model.state.collect { s -> b.progress.isVisible = s.loading; b.statusText.text = s.message; b.statusText.isVisible = s.message.isNotBlank()
                 b.actions.isEnabled = !s.loading; b.content.removeAllViews()
-                s.cards.forEach { b.content.card(it.first,it.second) }; b.content.card("AI Recommendations",s.ai)
+                s.cards.forEach { b.content.card(it.first,it.second) }
+                if (s.ai.isNotBlank()) b.content.card("AI Recommendations",s.ai)
                 b.content.card("About these insights", INSIGHT_DISCLAIMER)
             }
         } }
