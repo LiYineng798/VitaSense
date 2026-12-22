@@ -17,11 +17,19 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "BACKEND_BASE_URL", "\"https://server.np5.top\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            providers.gradleProperty("screenshotBackendUrl").orNull?.let { backendUrl ->
+                require(backendUrl == "http://127.0.0.1:18080")
+                applicationIdSuffix = ".screenshots"
+                buildConfigField("String", "BACKEND_BASE_URL", "\"$backendUrl\"")
+            }
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -32,6 +40,7 @@ android {
     }
     testOptions { unitTests.isIncludeAndroidResources = true }
     buildFeatures {
+        buildConfig = true
         viewBinding = true
     }
     compileOptions {

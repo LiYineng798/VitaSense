@@ -30,13 +30,13 @@ class AppContainer(
     val context: Context,
 ) {
     private companion object {
-        const val DEFAULT_AUTH_BASE_URL = "https://server.np5.top"
-        const val DEFAULT_AI_PROXY_BASE_URL = "https://server.np5.top"
+        const val DEFAULT_AUTH_BASE_URL = BuildConfig.BACKEND_BASE_URL
+        const val DEFAULT_AI_PROXY_BASE_URL = BuildConfig.BACKEND_BASE_URL
     }
 
     private val database: AppDatabase by lazy {
         Room.databaseBuilder(context, AppDatabase::class.java, "vitasense.db")
-            .addMigrations(org.wit.vitasense.db.FeatureMigrations.MIGRATION_4_5, org.wit.vitasense.db.FeatureMigrations.MIGRATION_5_6)
+            .addMigrations(org.wit.vitasense.db.FeatureMigrations.MIGRATION_3_4, org.wit.vitasense.db.FeatureMigrations.MIGRATION_4_5, org.wit.vitasense.db.FeatureMigrations.MIGRATION_5_6)
             .build().also { org.wit.vitasense.widget.WidgetUpdates.observe(context, it) }
     }
 
