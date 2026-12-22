@@ -111,7 +111,7 @@ internal fun LinearLayout.options(values: List<String>, selected: List<String>, 
             isCheckedIconVisible = false
             val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
             chipBackgroundColor = android.content.res.ColorStateList(states, intArrayOf(
-                context.tint(com.google.android.material.R.attr.colorPrimary), context.tint(surface)))
+                context.tint(androidx.appcompat.R.attr.colorPrimary), context.tint(surface)))
             setTextColor(android.content.res.ColorStateList(states, intArrayOf(
                 context.tint(com.google.android.material.R.attr.colorOnPrimary), context.tint(ink))))
             setEnsureMinTouchTargetSize(true)
