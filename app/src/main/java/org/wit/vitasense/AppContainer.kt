@@ -2,6 +2,7 @@ package org.wit.vitasense
 
 import android.content.Context
 import androidx.room.Room
+import androidx.room.withTransaction
 import kotlinx.coroutines.runBlocking
 import org.wit.vitasense.data.repository.AiChatHealthContextBuilder
 import org.wit.vitasense.data.importer.DemoImportProvider
@@ -36,7 +37,7 @@ class AppContainer(
 
     private val database: AppDatabase by lazy {
         Room.databaseBuilder(context, AppDatabase::class.java, "vitasense.db")
-            .addMigrations(org.wit.vitasense.db.FeatureMigrations.MIGRATION_3_4, org.wit.vitasense.db.FeatureMigrations.MIGRATION_4_5, org.wit.vitasense.db.FeatureMigrations.MIGRATION_5_6)
+            .addMigrations(org.wit.vitasense.db.FeatureMigrations.MIGRATION_3_4, org.wit.vitasense.db.FeatureMigrations.MIGRATION_4_5, org.wit.vitasense.db.FeatureMigrations.MIGRATION_5_6, org.wit.vitasense.db.FeatureMigrations.MIGRATION_6_7)
             .build().also { org.wit.vitasense.widget.WidgetUpdates.observe(context, it) }
     }
 
@@ -56,7 +57,7 @@ class AppContainer(
     val derivedContentSync: DerivedContentSync by lazy {
         DerivedContentSync(
             appSettingDao = database.appSettingDao(),
-            recompute = recomputeEngine::recomputeAllDates,
+            recompute = { database.withTransaction { recomputeEngine.recomputeAllDates() } },
         )
     }
 
@@ -84,6 +85,7 @@ class AppContainer(
     val cloudSyncRepository: CloudSyncRepository by lazy {
         DefaultCloudSyncRepository(
             baseUrl = DEFAULT_AUTH_BASE_URL,
+            shareNotes = { privacy.enabled("cloudNotes") },
             settingsRepository = settingsRepository,
             database = database,
             moodRecordDao = database.moodRecordDao(),
@@ -95,6 +97,9 @@ class AppContainer(
             recomputeEngine = recomputeEngine,
         )
     }
+
+    val privacy by lazy { org.wit.vitasense.data.repository.Privacy(context) }
+    val daily by lazy { org.wit.vitasense.data.repository.DailyRepository(database, recomputeEngine, cloudSyncRepository) }
 
     val remindersRepository by lazy { org.wit.vitasense.data.repository.RemindersRepository(database) }
     val reminderScheduler by lazy { org.wit.vitasense.background.ReminderScheduler(context) }
@@ -124,6 +129,7 @@ class AppContainer(
                 AiChatHealthContextBuilder(
                     healthRepository = healthRepository,
                     moodRepository = moodRepository,
+                    allowed = privacy::enabled,
                 ),
         )
     }

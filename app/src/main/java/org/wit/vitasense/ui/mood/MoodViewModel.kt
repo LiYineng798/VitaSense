@@ -59,7 +59,7 @@ class MoodViewModel(
         note: String?,
     ) {
         val normalizedDate = date.trim()
-        if (!isValidDate(normalizedDate)) {
+        if (!isValidDate(normalizedDate) || normalizedDate > DateUtils.todayString()) {
             emitMessage("Enter a valid date in YYYY-MM-DD format.")
             return
         }

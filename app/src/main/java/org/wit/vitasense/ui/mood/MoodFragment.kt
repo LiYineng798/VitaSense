@@ -1,6 +1,8 @@
 package org.wit.vitasense.ui.mood
 
 import android.app.DatePickerDialog
+import androidx.navigation.fragment.findNavController
+import org.wit.vitasense.R
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -47,7 +49,11 @@ class MoodFragment : Fragment() {
     ) {
         super.onViewCreated(view, savedInstanceState)
 
-        moodAdapter = MoodAdapter(::showDeleteConfirmation)
+        binding.journalButton.setOnClickListener { findNavController().navigate(R.id.journalFragment) }
+        binding.calmButton.setOnClickListener { findNavController().navigate(R.id.calmFragment) }
+        moodAdapter = MoodAdapter(::showDeleteConfirmation) { item ->
+            findNavController().navigate(R.id.journalFragment, Bundle().apply { putString("date", item.date) })
+        }
         binding.moodRecyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = moodAdapter
@@ -180,6 +186,7 @@ class MoodFragment : Fragment() {
             parsedDate.dayOfMonth,
         ).apply {
             setTitle(title)
+            datePicker.maxDate = System.currentTimeMillis()
             show()
         }
     }

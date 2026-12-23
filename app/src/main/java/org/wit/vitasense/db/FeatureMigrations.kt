@@ -4,6 +4,16 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 object FeatureMigrations {
+    val MIGRATION_6_7 = object : Migration(6, 7) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS journal_details (cloudId TEXT NOT NULL PRIMARY KEY, intensity INTEGER NOT NULL, tags TEXT NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS sleep_details (cloudId TEXT NOT NULL PRIMARY KEY, quality INTEGER NOT NULL, routine TEXT NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS calm_sessions (time INTEGER NOT NULL PRIMARY KEY, practice TEXT NOT NULL, seconds INTEGER NOT NULL, `before` INTEGER NOT NULL, `after` INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS experiments (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, start TEXT NOT NULL, days INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS experiment_days (experimentId TEXT NOT NULL, date TEXT NOT NULL, completed INTEGER NOT NULL, PRIMARY KEY(experimentId, date))")
+        }
+    }
+
     // Version 4 added AI chat storage; all version-3 tables remain unchanged.
     val MIGRATION_3_4 = object : Migration(3, 4) {
         override fun migrate(db: SupportSQLiteDatabase) {

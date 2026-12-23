@@ -24,6 +24,9 @@ class HealthRecomputeEngine(
     private val riskAssessmentDao: RiskAssessmentDao,
 ) {
     suspend fun recomputeAllDates() = withContext(Dispatchers.IO) {
+        // Summary IDs are generated locally. Rebuild once per transaction to avoid stale dates.
+        dailySummaryDao.clear()
+        riskAssessmentDao.clear()
         val allDates = (heartRateDao.getDistinctDates() + sleepRecordDao.getDistinctDates()).distinct().sorted()
         val previousSummaries = mutableListOf<DailyPhysiologySummaryEntity>()
         var previousDate: String? = null
@@ -79,7 +82,11 @@ class HealthRecomputeEngine(
                 baselineAvgHeartRate = baseline.avgHeartRate,
             )
 
-            val summaryText = SummaryGenerator.generate(
+            val ready = sleep != null && hrvMetrics != null && restingHeartRate != null &&
+                avgHeartRate != null && baseline.rmssd != null && baseline.rmssd > 0 &&
+                baseline.restingHeartRate != null && baseline.avgHeartRate != null
+            val summaryText = if (!ready) "Waiting for sleep, overnight heart rate and a personal baseline."
+            else SummaryGenerator.generate(
                 sleepMinutes = sleep?.durationMinutes,
                 rmssd = hrvMetrics?.rmssd,
                 baselineRmssd = baseline.rmssd,
@@ -103,7 +110,7 @@ class HealthRecomputeEngine(
                 )
             dailySummaryDao.upsert(summaryEntity)
 
-            riskAssessmentDao.upsert(
+            if (ready) riskAssessmentDao.upsert(
                 RiskAssessmentRecordEntity(
                     date = date,
                     totalScore = risk.totalScore,

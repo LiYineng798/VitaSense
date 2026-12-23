@@ -1,25 +1,22 @@
 package org.wit.vitasense.domain
 
-import android.app.Application
+import androidx.test.core.app.ApplicationProvider
 import androidx.room.Room
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.Assert.*
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
-import org.robolectric.annotation.Config
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.wit.vitasense.data.repository.*
 import org.wit.vitasense.db.AppDatabase
 import org.wit.vitasense.db.entity.MoodRecordEntity
 import org.wit.vitasense.model.*
 import java.time.LocalDate
 
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk=[35],application=Application::class)
+@RunWith(AndroidJUnit4::class)
 class AggregatedAiPrivacyTest {
     @Test fun reportRequestExcludesPrivateNotesAndRetainsLocalFallback() = runBlocking {
-        val db=Room.inMemoryDatabaseBuilder(RuntimeEnvironment.getApplication(),AppDatabase::class.java).allowMainThreadQueries().build()
+        val db=Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(),AppDatabase::class.java).build()
         try {
             val settings=DefaultSettingsRepository(db.appSettingDao())
             var called=false; var payload=""

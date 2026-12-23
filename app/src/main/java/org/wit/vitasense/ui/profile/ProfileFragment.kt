@@ -40,6 +40,8 @@ class ProfileFragment : Fragment() {
     ) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.privacyButton.setOnClickListener { findNavController().navigate(R.id.privacyFragment) }
+        binding.healthDataButton.setOnClickListener { findNavController().navigate(R.id.healthDataFragment) }
         binding.remindersButton.setOnClickListener { findNavController().navigate(R.id.remindersFragment) }
         binding.weeklyReportsButton.setOnClickListener { findNavController().navigate(R.id.weeklyReportsFragment) }
         binding.profileSignInButton.setOnClickListener {
@@ -70,17 +72,13 @@ class ProfileFragment : Fragment() {
         val isSignedIn = state.isSignedIn
 
         binding.profileAvatarText.text =
-            user?.fullName?.trim()?.firstOrNull()?.uppercase() ?: "?"
+            user?.fullName?.trim()?.firstOrNull()?.uppercase() ?: "V"
         binding.profileNameText.text =
             user?.fullName ?: getString(R.string.profile_signed_out_name)
         binding.profileEmailText.text =
             user?.email ?: getString(R.string.profile_signed_out_email)
-        binding.profileStatusText.text =
-            if (isSignedIn) {
-                getString(R.string.profile_status_signed_in)
-            } else {
-                getString(R.string.profile_status_signed_out)
-            }
+        binding.profileStatusText.isVisible = false
+        binding.profileEmailText.isVisible = isSignedIn
 
         binding.profileSignInButton.isVisible = !isSignedIn
         binding.profileLogoutButton.isVisible = isSignedIn

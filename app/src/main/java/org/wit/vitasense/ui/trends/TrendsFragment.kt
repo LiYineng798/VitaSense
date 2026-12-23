@@ -1,6 +1,9 @@
 package org.wit.vitasense.ui.trends
 
 import android.os.Bundle
+import org.wit.vitasense.ui.daily.box
+import org.wit.vitasense.ui.daily.row
+import org.wit.vitasense.domain.DailyHealth
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -47,6 +50,8 @@ class TrendsFragment : Fragment() {
         savedInstanceState: Bundle?,
     ) {
         super.onViewCreated(view, savedInstanceState)
+        binding.sleepButton.setOnClickListener { findNavController().navigate(R.id.sleepFragment) }
+        binding.experimentsButton.setOnClickListener { findNavController().navigate(R.id.experimentsFragment) }
         binding.insightsButton.setOnClickListener { findNavController().navigate(R.id.healthInsightsFragment) }
 
         binding.weeklyDetailRecyclerView.layoutManager =
@@ -77,7 +82,18 @@ class TrendsFragment : Fragment() {
     }
 
     private fun render(state: TrendsScreenState) {
+        binding.windowInsightText.isVisible = !state.empty && state.windowInsight.isNotBlank()
         binding.windowInsightText.text = state.windowInsight
+        binding.partialReadings.removeAllViews()
+        if (state.partial.isNotEmpty()) {
+            val box = binding.partialReadings.box()
+            state.partial.asReversed().forEach { reading ->
+                val values = listOfNotNull(reading.sleepMinutes?.let { DailyHealth.duration(it) },
+                    reading.avgHeartRate?.let { "${it.toInt()} bpm" },
+                    reading.rmssd?.let { "Est. ${it.toInt()} ms" })
+                box.row(reading.date, values.joinToString("  ·  "))
+            }
+        }
         binding.latestDateText.text =
             if (state.latestSelectedDate.isBlank()) {
                 ""

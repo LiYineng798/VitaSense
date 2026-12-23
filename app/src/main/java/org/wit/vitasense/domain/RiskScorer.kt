@@ -27,7 +27,8 @@ object RiskScorer {
 
         val explanation =
             buildList {
-                if ((sleepMinutes ?: 0) < 360) add("Sleep is short")
+                if (sleepMinutes == null) add("Sleep unavailable")
+                if (sleepMinutes != null && sleepMinutes < 360) add("Sleep is short")
                 if (rmssd != null && baselineRmssd != null && rmssd < baselineRmssd * 0.85) add("HRV is below your baseline")
                 if (restingHeartRate != null && baselineRestingHeartRate != null && restingHeartRate > baselineRestingHeartRate + 6) add("Resting heart rate is elevated")
                 if (avgHeartRate != null && baselineAvgHeartRate != null && avgHeartRate > baselineAvgHeartRate + 8) add("Average heart rate is elevated")

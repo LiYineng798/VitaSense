@@ -13,6 +13,7 @@ android {
 
     defaultConfig {
         applicationId = "org.wit.vitasense"
+        manifestPlaceholders["appLabel"] = "@string/app_name"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
@@ -24,6 +25,10 @@ android {
 
     buildTypes {
         debug {
+            if (providers.gradleProperty("dailyPreview").orNull == "true") {
+                applicationIdSuffix = ".daily"
+                manifestPlaceholders["appLabel"] = "VitaSense Preview"
+            }
             providers.gradleProperty("screenshotBackendUrl").orNull?.let { backendUrl ->
                 require(backendUrl == "http://127.0.0.1:18080")
                 applicationIdSuffix = ".screenshots"

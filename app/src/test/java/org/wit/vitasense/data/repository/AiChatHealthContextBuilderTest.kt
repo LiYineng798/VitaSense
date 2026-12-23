@@ -27,6 +27,9 @@ class AiChatHealthContextBuilderTest {
                     moodRepository = FakeChatMoodRepository(),
                 ).build()
 
+            assertEquals(null, (context["latest_mood"] as Map<*, *>)["note"])
+            assertEquals(emptyMap<String, Any?>(), AiChatHealthContextBuilder(
+                FakeChatHealthRepository(), FakeChatMoodRepository()) { false }.build())
             assertEquals(82, context["latest_risk"]?.let { it as Map<*, *> }?.get("total_score"))
             assertEquals(1, (context["recent_summaries"] as List<*>).size)
             assertEquals("CALM", context["latest_mood"]?.let { it as Map<*, *> }?.get("mood_type"))

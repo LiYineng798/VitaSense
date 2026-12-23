@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import org.wit.vitasense.db.AppDatabase
+import androidx.room.withTransaction
 import org.wit.vitasense.db.dao.DailySummaryDao
 import org.wit.vitasense.db.dao.HeartRateRawSampleDao
 import org.wit.vitasense.db.dao.ImportLogDao
@@ -39,7 +40,7 @@ data class NetworkResponse(
 class DefaultCloudSyncRepository(
     private val baseUrl: String,
     private val settingsRepository: SettingsRepository,
-    @Suppress("unused") private val database: AppDatabase? = null,
+    private val database: AppDatabase? = null,
     private val moodRecordDao: MoodRecordDao? = null,
     private val heartRateDao: HeartRateRawSampleDao? = null,
     private val sleepRecordDao: SleepRecordDao? = null,
@@ -50,6 +51,7 @@ class DefaultCloudSyncRepository(
     private val request: (suspend (method: String, path: String, token: String, body: String?) -> NetworkResponse)? = null,
     private val clock: () -> Long = { System.currentTimeMillis() },
     private val localSnapshotProvider: (suspend (SyncReason) -> JSONObject)? = null,
+    private val shareNotes: () -> Boolean = { false },
     private val snapshotMerger: (suspend (CloudSyncSnapshot) -> Unit)? = null,
 ) : CloudSyncRepository {
     override suspend fun bootstrapAfterLogin(): CloudSyncResult {
@@ -69,11 +71,13 @@ class DefaultCloudSyncRepository(
             if (response.statusCode == 401) return fail("unauthorized")
             if (response.statusCode !in 200..299) return fail("server")
             val snapshot = parseBootstrapResponse(response.body)
-            if (resetLocalDataFirst) {
-                clearSyncedLocalData()
+            suspend fun applySnapshot() {
+                if (resetLocalDataFirst) clearSyncedLocalData()
+                if (snapshot.heartRateSamples.isNotEmpty() || snapshot.sleepRecords.isNotEmpty()) database?.clearSamples()
+                mergeSnapshot(snapshot, forceSettings = resetLocalDataFirst)
+                recomputeEngine?.recomputeAllDates()
             }
-            mergeSnapshot(snapshot, forceSettings = resetLocalDataFirst)
-            recomputeEngine?.recomputeAllDates()
+            if (database != null) database.withTransaction { applySnapshot() } else applySnapshot()
             settingsRepository.setSyncStatus("synced", syncedAt = clock())
             CloudSyncResult(true, "Cloud sync complete.", snapshot.serverTime)
         }.getOrElse {
@@ -140,6 +144,7 @@ class DefaultCloudSyncRepository(
             JSONArray(
                 requireNotNull(heartRateDao) { "Heart-rate DAO is required for snapshot sync." }
                     .getAllForSync()
+                    .filterNot { it.sourceBatchId.startsWith("demo-") || it.sourceBatchId.startsWith("connect-") }
                     .map { it.toSyncJson() },
             ),
         )
@@ -148,6 +153,7 @@ class DefaultCloudSyncRepository(
             JSONArray(
                 requireNotNull(sleepRecordDao) { "Sleep DAO is required for snapshot sync." }
                     .getAllActiveForSync()
+                    .filterNot { it.sourceBatchId.startsWith("demo-") || it.sourceBatchId.startsWith("connect-") }
                     .map { it.toSyncJson() },
             ),
         )
@@ -171,14 +177,16 @@ class DefaultCloudSyncRepository(
             }
         }
         snapshot.moodRecords.forEach { mergeMood(it) }
-        snapshot.heartRateSamples.forEach { mergeHeartRate(it) }
-        snapshot.sleepRecords.forEach { mergeSleep(it) }
+        snapshot.heartRateSamples.filterNot { it.sourceBatchId.startsWith("demo-") }.forEach { mergeHeartRate(it) }
+        snapshot.sleepRecords.filterNot { it.sourceBatchId.startsWith("demo-") }.forEach { mergeSleep(it) }
     }
 
     private suspend fun clearSyncedLocalData() {
         requireNotNull(moodRecordDao) { "Mood DAO is required for account-switch sync." }.clear()
         requireNotNull(heartRateDao) { "Heart-rate DAO is required for account-switch sync." }.clear()
         requireNotNull(sleepRecordDao) { "Sleep DAO is required for account-switch sync." }.clear()
+        database?.dailyDao()?.clear()
+        database?.dailyDao()?.clearAdvice()
         dailySummaryDao?.clear()
         riskAssessmentDao?.clear()
         importLogDao?.clear()
@@ -188,7 +196,8 @@ class DefaultCloudSyncRepository(
         val dao = requireNotNull(moodRecordDao) { "Mood DAO is required for bootstrap sync." }
         val existing = dao.getByCloudId(record.id)
         if (existing == null || record.updatedAt > existing.updatedAt || (record.deletedAt ?: 0L) > (existing.deletedAt ?: 0L)) {
-            dao.upsertForSync(record.toEntity(existing?.id ?: 0L))
+            val remote = record.toEntity(existing?.id ?: 0L)
+            dao.upsertForSync(if (shareNotes()) remote else remote.copy(note = existing?.note))
         }
     }
 
@@ -276,7 +285,7 @@ class DefaultCloudSyncRepository(
             .put("date", date)
             .put("mood_type", moodType)
             .put("mood_group", moodGroup)
-            .put("note", note)
+            .put("note", if (shareNotes() && deletedAt == null) note else null)
             .put("created_at", createdAt)
             .put("updated_at", updatedAt)
             .put("deleted_at", deletedAt)

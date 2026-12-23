@@ -63,6 +63,8 @@ class DashboardFragment : Fragment() {
             }
         binding.trendPager.registerOnPageChangeCallback(trendPageChangeCallback!!)
 
+        binding.calmButton.setOnClickListener { findNavController().navigate(R.id.calmFragment) }
+        binding.healthCard.setOnClickListener { findNavController().navigate(R.id.healthDataFragment) }
         binding.quickMoodButton.setOnClickListener {
             navigateToBottomDestination(BottomTabDestination.MOOD)
         }
@@ -73,9 +75,14 @@ class DashboardFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
-                    binding.scoreValueText.text = state.totalScore
-                    binding.homeAuthAvatarText.text = state.authInitial
-                    binding.homeAuthStatusText.text = state.authPrompt
+                    val scored = state.totalScore != "--"
+                    val date = if (state.todayLabel.isBlank()) "" else " · ${state.todayLabel}"
+                    binding.scoreLabelText.text = (if (state.sample) "Sample" else if (scored) "Assessment" else "Health data") + date + "  ›"
+                    binding.scoreValueText.textSize = if (scored) 40f else 22f
+                    binding.scoreValueText.text = if (scored) state.totalScore else state.summary.ifBlank { "Add readings" }
+                    binding.trendCard.visibility = if (state.showTrendDots) View.VISIBLE else View.GONE
+                    binding.homeAuthAvatarText.text = if (state.isSignedIn) state.authInitial else "V"
+                    binding.homeAuthStatusText.text = if (state.isSignedIn) state.authPrompt else "Sign in"
                     binding.homeAuthEntry.setOnClickListener {
                         if (state.isSignedIn) {
                             navigateToBottomDestination(BottomTabDestination.PROFILE)
@@ -153,6 +160,7 @@ class DashboardFragment : Fragment() {
 
     private fun renderAiAdvice(ai: DashboardAiAdviceState) {
         binding.aiAdviceStatusText.text = ai.errorText ?: ai.statusText
+        binding.aiAdviceStatusText.visibility = if (ai.errorText == null && !ai.showProgress) View.GONE else View.VISIBLE
         val markdownText =
             buildString {
                 if (ai.summary.isNotBlank()) {
@@ -187,7 +195,11 @@ class DashboardFragment : Fragment() {
             if (ai.shouldOpenSettings) {
                 findNavController().navigate(R.id.settingsFragment)
             } else {
-                viewModel.generateAiAdvice()
+                com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Share the latest health summary?")
+                    .setMessage("Send sleep, heart rate, estimated HRV and assessment to your AI provider via VitaSense.")
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Send") { _, _ -> viewModel.generateAiAdvice() }.show()
             }
         }
     }

@@ -32,7 +32,7 @@ class WeeklyReportsFragment: Fragment(R.layout.fragment_health_feature) {
     override fun onViewCreated(view:View,savedInstanceState:Bundle?) {
         val b=FragmentHealthFeatureBinding.bind(view); b.titleText.text="Weekly Reports"
         b.backButton.setOnClickListener { findNavController().navigateUp() }
-        b.actions.action("Generate / Regenerate report",model::generate)
+        b.actions.action("Generate report",model::generate)
         val ai=b.actions.action("Request AI weekly insights") {
             MaterialAlertDialogBuilder(requireContext()).setTitle("Share weekly statistics with AI?")
                 .setMessage("This request sends weekly averages, previous-week comparisons, category counts and anomaly counts through the VitaSense proxy to your configured provider. Journal notes and raw records are excluded.")
@@ -41,12 +41,13 @@ class WeeklyReportsFragment: Fragment(R.layout.fragment_health_feature) {
         val save=b.actions.action("Export PDF") { create.launch("VitaSense-weekly-${model.state.value.report?.end}.pdf") }
         val share=b.actions.action("Share PDF") { export { report,text -> WeeklyReportPdfExporter().shareFile(requireContext().applicationContext,report,text) } }
         viewLifecycleOwner.lifecycleScope.launch { viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { model.state.collect { s ->
-            b.progress.isVisible=s.loading; b.statusText.text=s.message; save.isEnabled=s.report != null && !s.loading; share.isEnabled=save.isEnabled; ai.isEnabled=save.isEnabled && s.report?.empty==false
+            b.progress.isVisible=s.loading; b.statusText.text=s.message; b.statusText.isVisible=s.message.isNotBlank(); save.isEnabled=s.report != null && !s.loading; share.isEnabled=save.isEnabled; ai.isEnabled=save.isEnabled && s.report?.empty==false
             b.content.removeAllViews(); s.report?.let { r ->
                 r.sections.take(1).forEach { b.content.card(it.first,it.second) }
                 r.metrics.forEach { b.content.card(it.name,it.text) }
-                r.trends.forEach { (title,values) -> val card=b.content.card(title,"Missing days remain gaps. Values are available to screen readers."); card.addView(ReportTrendView(requireContext(),values),android.widget.LinearLayout.LayoutParams(-1,(180*resources.displayMetrics.density).toInt())) }
-                r.sections.drop(1).forEach { b.content.card(it.first,it.second) }; b.content.card("AI Weekly Insights",s.ai)
+                r.trends.forEach { (title,values) -> val card=b.content.card(title,""); card.addView(ReportTrendView(requireContext(),values),android.widget.LinearLayout.LayoutParams(-1,(180*resources.displayMetrics.density).toInt())) }
+                r.sections.drop(1).forEach { b.content.card(it.first,it.second) }
+                if (s.ai.isNotBlank()) b.content.card("AI Weekly Insights",s.ai)
             }
         } } }
     }

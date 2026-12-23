@@ -6,7 +6,7 @@ import java.time.ZoneOffset
 import org.wit.vitasense.model.DemoBundleInfo
 
 class DemoImportProvider {
-    private val baseDate: LocalDate = LocalDate.of(2026, 4, 23)
+    private val baseDate: LocalDate = LocalDate.now().minusDays(1)
 
     fun availableBundles(): List<DemoBundleInfo> =
         listOf(

@@ -287,6 +287,9 @@ private class FakeCloudMoodRecordDao : MoodRecordDao {
 }
 
 private class FakeCloudHeartRateRawSampleDao : HeartRateRawSampleDao {
+    override suspend fun timestamps(start: Long, end: Long) = getBetween(start, end).map { it.sampleTimestamp }
+    override suspend fun hasPersonal() = rows.any { !it.sourceBatchId.startsWith("demo-") }
+    override suspend fun clearDemo() { rows.removeAll { it.sourceBatchId.startsWith("demo-") } }
     val rows = mutableListOf<HeartRateRawSampleEntity>()
     var cleared = false
 
@@ -326,6 +329,7 @@ private class FakeCloudHeartRateRawSampleDao : HeartRateRawSampleDao {
 }
 
 private class FakeCloudSleepRecordDao : SleepRecordDao {
+    override suspend fun clearDemo() { rows.removeAll { it.sourceBatchId.startsWith("demo-") } }
     val rows = mutableListOf<SleepRecordEntity>()
     var cleared = false
 

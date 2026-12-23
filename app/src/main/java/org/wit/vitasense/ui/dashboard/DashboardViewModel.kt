@@ -48,6 +48,7 @@ class DashboardViewModel(
             familyRepository.observeCachedFamily(),
             aiLoading,
             aiErrorText,
+            healthRepository.observeLatestHeartRate(),
         ) { values ->
             @Suppress("UNCHECKED_CAST")
             val summaries = values[0] as List<DailyPhysiologySummaryEntity>
@@ -68,7 +69,15 @@ class DashboardViewModel(
                 latestAiAdviceGeneratedAt = latestAiAdviceGeneratedAt,
                 isAiLoading = isAiLoading,
                 aiErrorText = aiError,
-            ).copy(family = buildFamilyState(family))
+            ).copy(
+                family = buildFamilyState(family),
+                todayLabel = summaries.maxOfOrNull { it.date }.orEmpty(),
+                sample = (values[9] as org.wit.vitasense.db.entity.HeartRateRawSampleEntity?)?.sourceBatchId?.startsWith("demo-") == true,
+                summary = summaries.maxByOrNull { it.date }?.let { day ->
+                    listOfNotNull(day.sleepDurationMinutes?.let { org.wit.vitasense.domain.DailyHealth.duration(it) },
+                        day.avgHeartRate?.let { "${it.toInt()} bpm" }).joinToString("   ·   ")
+                }.orEmpty(),
+            )
         }.stateIn(
             scope = modelScope,
             started = SharingStarted.WhileSubscribed(5_000),

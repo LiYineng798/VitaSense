@@ -13,6 +13,27 @@ import org.wit.vitasense.R
 
 @RunWith(AndroidJUnit4::class)
 class NewFeaturesNavigationTest {
+    @Test fun dailyToolsOpenFromTheirTabsAndReturn() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            fun openAndReturn(entry: Int, title: String) {
+                onView(withId(entry)).perform(scrollTo(), click())
+                onView(withId(R.id.titleText)).check(matches(withText(title)))
+                onView(withId(R.id.backButton)).perform(click())
+            }
+
+            openAndReturn(R.id.healthCard, "Health data")
+            openAndReturn(R.id.calmButton, "Calm space")
+            onView(withId(R.id.tabTrends)).perform(click())
+            openAndReturn(R.id.sleepButton, "Sleep")
+            openAndReturn(R.id.experimentsButton, "Experiments")
+            onView(withId(R.id.tabMood)).perform(click())
+            openAndReturn(R.id.journalButton, "Journal")
+            onView(withId(R.id.tabProfile)).perform(click())
+            openAndReturn(R.id.privacyButton, "Privacy")
+            onView(withId(R.id.profileTitleText)).check(matches(isDisplayed()))
+        }
+    }
+
     @Test fun newScreensAreReachableFromExistingEntries() {
         ActivityScenario.launch(MainActivity::class.java).use {
             onView(withId(R.id.tabTrends)).perform(click())

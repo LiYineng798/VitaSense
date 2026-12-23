@@ -37,6 +37,7 @@ data class DashboardScreenState(
     val isSignedIn: Boolean = false,
     val authPrompt: String = "Tap to sign in",
     val authInitial: String = "?",
+    val sample: Boolean = false,
     val todayLabel: String = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE),
     val greeting: String = "Take a moment today to check in on your recovery.",
     val latestHeartRate: String = "--",

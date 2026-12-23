@@ -30,7 +30,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -39,8 +39,8 @@
                     android:orientation="horizontal">
 
                     <com.google.android.material.card.MaterialCardView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         app:cardBackgroundColor="?attr/vsColorPrimarySoft"
                         app:cardCornerRadius="28dp">
 
@@ -120,11 +120,22 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="10dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/healthDataButton" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="Health data" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/privacyButton" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="10dp"
+                android:layout_height="wrap_content" android:text="Privacy" />
+        </LinearLayout>
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/weeklyReportsButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
@@ -134,9 +145,10 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="18dp">
+                android:paddingHorizontal="16dp"
+                android:gravity="center_vertical"
+                android:minHeight="48dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -145,7 +157,7 @@
                     android:includeFontPadding="false"
                     android:text="Weekly Reports"
                     android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="17sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -165,7 +177,7 @@
             android:id="@+id/remindersButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
@@ -175,9 +187,10 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="18dp">
+                android:paddingHorizontal="16dp"
+                android:gravity="center_vertical"
+                android:minHeight="48dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -186,7 +199,7 @@
                     android:includeFontPadding="false"
                     android:text="Reminders &amp; Widget"
                     android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="17sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -206,7 +219,7 @@
             android:id="@+id/appearanceEntryCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
@@ -216,9 +229,10 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="18dp">
+                android:paddingHorizontal="16dp"
+                android:gravity="center_vertical"
+                android:minHeight="48dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -227,7 +241,7 @@
                     android:includeFontPadding="false"
                     android:text="@string/profile_appearance_button_label"
                     android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="17sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -247,7 +261,7 @@
             android:id="@+id/familyEntryCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
@@ -257,9 +271,10 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="18dp">
+                android:paddingHorizontal="16dp"
+                android:gravity="center_vertical"
+                android:minHeight="48dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -268,7 +283,7 @@
                     android:includeFontPadding="false"
                     android:text="@string/profile_family_button_label"
                     android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="17sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -288,7 +303,7 @@
             android:id="@+id/settingsEntryCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
@@ -298,9 +313,10 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="18dp">
+                android:paddingHorizontal="16dp"
+                android:gravity="center_vertical"
+                android:minHeight="48dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -309,7 +325,7 @@
                     android:includeFontPadding="false"
                     android:text="@string/profile_settings_button_label"
                     android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="17sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -325,49 +341,5 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="?attr/colorSurface"
-            app:cardCornerRadius="20dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/settings_privacy_section"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/profile_privacy_summary"
-                    android:textColor="?android:attr/textColorSecondary" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="?attr/vsColorPrimarySoft"
-            app:cardCornerRadius="20dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="18dp"
-                android:text="@string/settings_disclaimer"
-                android:textColor="?android:attr/textColorPrimary" />
-        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-
 </org.wit.vitasense.ui.navigation.OverlayAwareScrollView>

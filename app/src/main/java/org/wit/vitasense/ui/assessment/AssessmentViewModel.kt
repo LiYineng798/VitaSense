@@ -12,7 +12,7 @@ data class AssessmentScreenState(
     val totalScore: String = "--",
     val riskLabel: String = "Not Assessed",
     val scoreBreakdown: String = "No score data yet",
-    val explanation: String = "Import demo data first.",
+    val explanation: String = "Add sleep and overnight heart rate to establish a baseline.",
     val suggestion: String = "This app provides trend review and stress-management support.",
     val empty: Boolean = true,
 )
@@ -31,7 +31,7 @@ class AssessmentViewModel(
                 AssessmentScreenState(
                     totalScore = risk.totalScore.toString(),
                     riskLabel = risk.riskLevel.toRiskLabel(),
-                    scoreBreakdown = "Sleep ${risk.sleepScore} / HRV ${risk.hrvScore} / Resting ${risk.restingHrScore} / Average ${risk.avgHrScore}",
+                    scoreBreakdown = "Sleep ${risk.sleepScore} / Est. HRV ${risk.hrvScore} / Resting ${risk.restingHrScore} / Average ${risk.avgHrScore}",
                     explanation = risk.explanation,
                     suggestion = risk.suggestionText,
                     empty = false,

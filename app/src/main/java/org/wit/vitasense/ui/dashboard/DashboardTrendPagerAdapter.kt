@@ -36,7 +36,7 @@ class DashboardTrendPagerAdapter :
         private val binding: ItemDashboardTrendPageBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: DashboardTrendPageModel) {
-            binding.trendMetricTitle.text = item.title
+            binding.trendMetricTitle.text = if (item.title == "HRV") "Estimated HRV" else item.title
             binding.trendChart.chartModel = item.chartModel
         }
     }

@@ -7,7 +7,7 @@ import kotlinx.coroutines.launch
 import org.wit.vitasense.data.repository.*
 import java.time.LocalDate
 
-data class InsightState(val loading: Boolean = false, val cards: List<Pair<String,String>> = emptyList(), val message: String = "", val ai: String = "Local recommendations: keep a consistent sleep routine and record mood regularly. Review changes over time.")
+data class InsightState(val loading: Boolean = false, val cards: List<Pair<String,String>> = emptyList(), val message: String = "", val ai: String = "")
 class HealthInsightsViewModel(private val repository: HealthInsightsRepository) : ViewModel() {
     val state = MutableStateFlow(InsightState())
     private var aggregate = ""
@@ -26,7 +26,7 @@ class HealthInsightsViewModel(private val repository: HealthInsightsRepository) 
             cards += "Personal Baseline Comparison" to (s.summaries.lastOrNull()?.let { "Latest (${it.date}) HRV ${it.rmssd.display(" ms")}; stored baseline ${it.baselineRmssd.display(" ms")}. Resting heart rate ${it.restingHeartRate.display(" bpm")}; baseline ${it.baselineRestingHeartRate.display(" bpm")}." } ?: "No stored baseline available.")
             cards += "Data Coverage" to "${s.days} calendar days. Sleep: ${s.sleepByDate.size}; HRV: ${s.summaries.count { it.rmssd != null }}; heart rate: ${s.summaries.count { it.avgHeartRate != null }}; mood: ${s.dailyMood.count { it.value != null }}; assessment: ${s.risks.size}. Missing measurements are excluded."
             aggregate = cards.joinToString("\n") { "${it.first}: ${it.second}" }
-            state.value = InsightState(cards = cards, message = if (s.summaries.isEmpty() && s.moods.isEmpty() && s.sleeps.isEmpty()) "No health data yet. Import data and log mood to begin." else "Local analysis ready. AI is optional.")
+            state.value = InsightState(cards = cards, message = if (s.summaries.isEmpty() && s.moods.isEmpty() && s.sleeps.isEmpty()) "No health data yet. Import data and log mood to begin." else "")
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { state.value = state.value.copy(loading = false, message = "Unable to read health data. Try again.") }
     } }
     fun explainWithConsent() { if (state.value.loading || aggregate.isBlank()) return; viewModelScope.launch {

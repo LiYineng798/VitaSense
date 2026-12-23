@@ -24,6 +24,6 @@ class DerivedContentSync(
 
     companion object {
         const val KEY = "derived_content_version"
-        const val CURRENT_VERSION = "en_v1"
+        const val CURRENT_VERSION = "coverage_v2"
     }
 }

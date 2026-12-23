@@ -25,6 +25,8 @@ import org.wit.vitasense.db.entity.SleepRecordEntity
 
 @Database(
     entities = [
+        JournalDetail::class, SleepDetail::class, CalmSession::class,
+        Experiment::class, ExperimentDay::class,
         org.wit.vitasense.db.entity.TrustedContactEntity::class,
         org.wit.vitasense.db.entity.ReminderScheduleEntity::class,
         HeartRateRawSampleEntity::class,
@@ -38,10 +40,11 @@ import org.wit.vitasense.db.entity.SleepRecordEntity
         AiChatSessionEntity::class,
         AiChatMessageEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
+    abstract fun dailyDao(): DailyDao
     abstract fun reminderScheduleDao(): org.wit.vitasense.db.dao.ReminderScheduleDao
     abstract fun trustedContactDao(): org.wit.vitasense.db.dao.TrustedContactDao
     abstract fun heartRateRawSampleDao(): HeartRateRawSampleDao
