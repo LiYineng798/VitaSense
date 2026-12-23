@@ -13,7 +13,7 @@
 
     <style name="Theme.VitaSense.Default" parent="Base.Theme.VitaSense">
         <item name="colorPrimary">@color/vs_dark_primary_500</item>
-        <item name="colorOnPrimary">@color/vs_dark_text_primary</item>
+        <item name="colorOnPrimary">@color/vs_dark_background</item>
         <item name="colorSecondary">@color/vs_dark_primary_400</item>
         <item name="colorSurface">@color/vs_dark_surface</item>
         <item name="android:windowBackground">@color/vs_dark_background</item>
