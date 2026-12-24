@@ -6,6 +6,10 @@ VitaSense is an Android app for tracking sleep, heart rate and mood. Use it as a
 
 | Screen | What you can do |
 | --- | --- |
+| Home → Activity | Start step counting, choose an inactivity reminder or record a walk or run. Open a saved route to replay it. Mood map combines activity endpoints with journal locations. |
+| Home → Focus | Time a task, pause, take a break and rate a completed session. Practice visual attention with a shuffled number grid. |
+| Home → Screen | Grant usage access in Android settings to view screen time, foreground apps and a comparison with logged sleep. |
+| Home → Journal | Add photos, a voice memo or a location to a new or existing entry. |
 | Home → Health data | Record heart rate, import CSV or JSON, review coverage and open an assessment. Android 14+ devices with Health Connect can import seven days of heart rate and sleep on demand. |
 | Home → Calm space | Choose a breathing timer or a five-senses exercise, then record tension before and after. |
 | Mood → Journal | Browse dates, edit entries and compare the factors associated with positive and negative moods. |
@@ -13,7 +17,7 @@ VitaSense is an Android app for tracking sleep, heart rate and mood. Use it as a
 | Profile | Manage privacy, appearance, family, reports, reminders, widgets and account settings. |
 | AI | Start a chat. Choose which health and journal details accompany messages under Profile → Privacy. |
 
-See [daily health and file formats](docs/daily-health.md) for import examples and data handling.
+See [daily health and file formats](docs/daily-health.md) and [activity, focus and media](docs/mobile.md) for permissions, storage and field checks.
 
 ## Build and run
 
@@ -39,7 +43,7 @@ The [FastAPI service](python_auth_api/README.md) handles accounts, sync, familie
 
 ## Privacy and storage
 
-Room schema 7 includes explicit migrations from versions 3 through 6. There is no destructive migration fallback. Signed-in sync covers theme preferences, moods, heart rate and sleep. Journal note uploads and AI chat context are separately controlled in Privacy. Chat history, trusted contacts, experiments and practice logs are stored locally. Family sharing excludes journal text. Widget health details are off by default.
+Room schema 8 includes explicit migrations from versions 3 through 7. There is no destructive migration fallback. Signed-in sync covers theme preferences, moods, heart rate and sleep. Journal note uploads and AI chat context are separately controlled in Privacy. Chat history, trusted contacts, experiments, activity, focus, screen summaries, journal attachments and practice logs are stored locally. Family sharing excludes journal text. Widget health details are off by default.
 
 AI explanations for reports and insights require consent for each request. AI requests pass through the backend with the configured provider credentials. Review the selected chat context before sending sensitive information.
 

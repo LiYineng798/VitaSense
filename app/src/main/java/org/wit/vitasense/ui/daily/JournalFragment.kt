@@ -9,7 +9,7 @@ import org.wit.vitasense.R
 import org.wit.vitasense.db.JournalDetail
 import org.wit.vitasense.db.entity.MoodRecordEntity
 import org.wit.vitasense.domain.DailyHealth
-import org.wit.vitasense.model.MoodType
+import androidx.navigation.fragment.findNavController
 
 class JournalFragment : DailyScreen("Journal") {
     private var day = LocalDate.now()
@@ -92,6 +92,11 @@ class JournalFragment : DailyScreen("Journal") {
                 row(mood + (detail?.let { "  ${it.intensity}/10" } ?: ""), "Edit") { edit(item) }
                 detail?.tags?.takeIf { it.isNotBlank() }?.let { label(it,14,accent) }
                 item.note?.let { label(it) }
+                val media = repo.local.media(item.cloudId)
+                media.filter { it.kind == "photo" }.forEach { picture ->
+                    photo(picture) { ctx.showPhoto(picture) }
+                }
+                if (media.any { it.kind=="audio" }) row("Voice memo","Open") { edit(item) }
             }
         }
         val factors = moods.flatMap { item ->
@@ -104,22 +109,16 @@ class JournalFragment : DailyScreen("Journal") {
                 row(name,"$positive / ${records.size} positive")
             }
         }
-        root.box().row("Calm space") { go(R.id.calmFragment) }
+        root.box().apply {
+            row("Mood map") { go(R.id.moodMapFragment) }
+            row("Calm space") { go(R.id.calmFragment) }
+        }
     }
 
     private fun edit(old: MoodRecordEntity?) {
-        val detail = details[old?.cloudId]
-        val fields = ctx.column()
-        val types = MoodType.entries
-        val mood = fields.options(types.map { it.displayName }, listOf(types.firstOrNull { it.name == old?.moodType }?.displayName ?: "Calm"))
-        val note = fields.input("Note", old?.note.orEmpty(),2)
-        val intensity = fields.scale("Intensity", detail?.intensity ?: 5)
-        val tags = fields.options(listOf("Work","Study","Family","Friends","Sleep","Exercise","Weather","Health"),
-            detail?.tags?.split(", ").orEmpty(),false)
-        form(day.toString(),fields) {
-            val type = types.first { it.displayName == mood().first() }
-            save { repo.journal(old, day.toString(), type, note.text.toString(), intensity.progress, tags().joinToString(", ")) }
-            true
-        }
+        findNavController().navigate(R.id.entryFragment, Bundle().apply {
+            putString("date",day.toString())
+            putString("entry",old?.cloudId)
+        })
     }
 }

@@ -32,7 +32,8 @@ class DailyRepository(
     suspend fun demo() = pulse()?.sourceBatchId?.startsWith("demo-") == true
     suspend fun coverage(start: String, end: String) = db.dailySummaryDao().getRange(start, end)
 
-    suspend fun journal(old: MoodRecordEntity?, date: String, mood: MoodType, note: String, intensity: Int, tags: String) {
+    suspend fun journal(old: MoodRecordEntity?, date: String, mood: MoodType, note: String, intensity: Int, tags: String,
+        media: List<Media>? = null, place: Place? = null) {
         val group = mood.group.name.lowercase()
         val record = old ?: MoodRecordEntity(date = date, moodType = mood.name, moodGroup = group, note = null)
         db.withTransaction {
@@ -40,6 +41,12 @@ class DailyRepository(
             db.moodRecordDao().insert(record.copy(moodType = mood.name, moodGroup = group,
                 note = note.trim().ifBlank { null }, updatedAt = System.currentTimeMillis()))
             local.save(JournalDetail(record.cloudId, intensity, tags))
+            if (media != null) {
+                local.removeMedia(record.cloudId)
+                media.forEach { local.attach(Media(record.cloudId, it.id, it.kind, it.bytes)) }
+                local.removePlace(record.cloudId)
+                if (place != null) local.save(place.copy(cloudId = record.cloudId))
+            }
         }
         sync.pushLocalSnapshot(SyncReason.MOOD_CHANGED)
     }

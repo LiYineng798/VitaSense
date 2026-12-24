@@ -53,6 +53,7 @@ class DefaultCloudSyncRepository(
     private val localSnapshotProvider: (suspend (SyncReason) -> JSONObject)? = null,
     private val shareNotes: () -> Boolean = { false },
     private val snapshotMerger: (suspend (CloudSyncSnapshot) -> Unit)? = null,
+    private val resetActivities: suspend () -> Unit = {},
 ) : CloudSyncRepository {
     override suspend fun bootstrapAfterLogin(): CloudSyncResult {
         return bootstrap(resetLocalDataFirst = false)
@@ -71,6 +72,7 @@ class DefaultCloudSyncRepository(
             if (response.statusCode == 401) return fail("unauthorized")
             if (response.statusCode !in 200..299) return fail("server")
             val snapshot = parseBootstrapResponse(response.body)
+            if (resetLocalDataFirst) resetActivities()
             suspend fun applySnapshot() {
                 if (resetLocalDataFirst) clearSyncedLocalData()
                 if (snapshot.heartRateSamples.isNotEmpty() || snapshot.sleepRecords.isNotEmpty()) database?.clearSamples()
@@ -197,6 +199,10 @@ class DefaultCloudSyncRepository(
         val existing = dao.getByCloudId(record.id)
         if (existing == null || record.updatedAt > existing.updatedAt || (record.deletedAt ?: 0L) > (existing.deletedAt ?: 0L)) {
             val remote = record.toEntity(existing?.id ?: 0L)
+            if (record.deletedAt != null && existing != null) {
+                dao.deleteMedia(existing.id)
+                dao.deletePlace(existing.id)
+            }
             dao.upsertForSync(if (shareNotes()) remote else remote.copy(note = existing?.note))
         }
     }

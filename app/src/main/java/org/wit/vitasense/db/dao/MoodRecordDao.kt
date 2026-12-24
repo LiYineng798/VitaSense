@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 import org.wit.vitasense.db.entity.MoodRecordEntity
@@ -45,7 +46,19 @@ interface MoodRecordDao {
     suspend fun upsertForSync(entity: MoodRecordEntity)
 
     @Query("UPDATE mood_records SET deletedAt = :deletedAt, updatedAt = :deletedAt WHERE id = :id")
-    suspend fun markDeleted(id: Long, deletedAt: Long)
+    suspend fun tombstone(id: Long, deletedAt: Long)
+
+    @Query("DELETE FROM media WHERE cloudId IN (SELECT cloudId FROM mood_records WHERE id=:id)")
+    suspend fun deleteMedia(id: Long)
+    @Query("DELETE FROM places WHERE cloudId IN (SELECT cloudId FROM mood_records WHERE id=:id)")
+    suspend fun deletePlace(id: Long)
+
+    @Transaction
+    suspend fun markDeleted(id: Long, deletedAt: Long) {
+        deleteMedia(id)
+        deletePlace(id)
+        tombstone(id, deletedAt)
+    }
 
     @Query("DELETE FROM mood_records WHERE id = :id")
     suspend fun deleteById(id: Long)

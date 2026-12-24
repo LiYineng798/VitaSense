@@ -14,6 +14,8 @@ import org.wit.vitasense.db.entity.MoodRecordEntity
 
 @RunWith(AndroidJUnit4::class)
 class FeatureMigrationTest {
+    @Test fun migrationFromSevenPreservesExistingData() = verifyMigration(7)
+
     @Test fun migrationFromSixPreservesExistingData() = verifyMigration(6)
 
     @Test fun migrationFromThreePreservesExistingData() = verifyMigration(3)
@@ -29,7 +31,10 @@ class FeatureMigrationTest {
             db.moodRecordDao().insert(MoodRecordEntity(date="2026-11-05",moodType="CALM",moodGroup="positive",note="private journal"))
             db.close()
             SQLiteDatabase.openDatabase(context.getDatabasePath(name).path,null,SQLiteDatabase.OPEN_READWRITE).use { sqlite ->
-                listOf("journal_details","sleep_details","calm_sessions","experiment_days","experiments").forEach {
+                listOf("fixes","walks","step_days","places","media","focus_blocks","screen_nights").forEach {
+                    sqlite.execSQL("DROP TABLE $it")
+                }
+                if (fromVersion < 7) listOf("journal_details","sleep_details","calm_sessions","experiment_days","experiments").forEach {
                     sqlite.execSQL("DROP TABLE $it")
                 }
                 if (fromVersion < 5) sqlite.execSQL("DROP TABLE trusted_contacts")
@@ -40,7 +45,7 @@ class FeatureMigrationTest {
                 }
                 sqlite.version=fromVersion
             }
-            db=Room.databaseBuilder(context,AppDatabase::class.java,name).addMigrations(FeatureMigrations.MIGRATION_3_4,FeatureMigrations.MIGRATION_4_5,FeatureMigrations.MIGRATION_5_6,FeatureMigrations.MIGRATION_6_7).build()
+            db=Room.databaseBuilder(context,AppDatabase::class.java,name).addMigrations(FeatureMigrations.MIGRATION_3_4,FeatureMigrations.MIGRATION_4_5,FeatureMigrations.MIGRATION_5_6,FeatureMigrations.MIGRATION_6_7,FeatureMigrations.MIGRATION_7_8).build()
             assertEquals("yes",db.appSettingDao().get("preserved")?.value)
             assertEquals("private journal",db.moodRecordDao().getLatestForDate("2026-11-05")?.note)
             assertTrue(db.dailyDao().journal().isEmpty())

@@ -63,6 +63,7 @@ class DashboardFragment : Fragment() {
             }
         binding.trendPager.registerOnPageChangeCallback(trendPageChangeCallback!!)
 
+        org.wit.vitasense.ui.daily.dailyTools(binding.toolsRow) { findNavController().navigate(it) }
         binding.calmButton.setOnClickListener { findNavController().navigate(R.id.calmFragment) }
         binding.healthCard.setOnClickListener { findNavController().navigate(R.id.healthDataFragment) }
         binding.quickMoodButton.setOnClickListener {

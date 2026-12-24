@@ -25,6 +25,10 @@ android {
 
     buildTypes {
         debug {
+            if (providers.gradleProperty("mobilePreview").orNull == "true") {
+                applicationIdSuffix = ".mobile"
+                manifestPlaceholders["appLabel"] = "VitaSense Mobile"
+            }
             if (providers.gradleProperty("dailyPreview").orNull == "true") {
                 applicationIdSuffix = ".daily"
                 manifestPlaceholders["appLabel"] = "VitaSense Preview"

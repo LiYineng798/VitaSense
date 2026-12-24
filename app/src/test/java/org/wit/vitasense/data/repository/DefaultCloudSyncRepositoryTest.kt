@@ -274,6 +274,9 @@ private class FakeCloudMoodRecordDao : MoodRecordDao {
         rows += entity.copy(id = if (entity.id == 0L) (rows.size + 1).toLong() else entity.id)
     }
 
+    override suspend fun deleteMedia(id: Long) = Unit
+    override suspend fun deletePlace(id: Long) = Unit
+    override suspend fun tombstone(id: Long, deletedAt: Long) = Unit
     override suspend fun markDeleted(id: Long, deletedAt: Long) = Unit
 
     override suspend fun deleteById(id: Long) {

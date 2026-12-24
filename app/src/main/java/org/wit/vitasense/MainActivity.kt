@@ -166,6 +166,8 @@ class MainActivity : AppCompatActivity(), TopLevelNavigator {
         val id = when (target) {
             "mood" -> R.id.moodFragment
             "trends" -> R.id.trendsFragment
+            "activity" -> R.id.activityFragment
+            "focus" -> R.id.focusFragment
             "reports" -> R.id.weeklyReportsFragment
             "family" -> R.id.familySafetyFragment
             else -> R.id.dashboardFragment

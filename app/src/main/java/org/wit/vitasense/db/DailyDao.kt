@@ -18,7 +18,7 @@ data class Experiment(@PrimaryKey val id: String, val name: String, val start: S
 data class ExperimentDay(val experimentId: String, val date: String, val completed: Boolean)
 
 @Dao
-interface DailyDao {
+interface DailyDao : MobileRecords {
     @Upsert suspend fun save(value: JournalDetail)
     @Upsert suspend fun save(value: SleepDetail)
     @Insert suspend fun save(value: CalmSession)
@@ -57,6 +57,12 @@ interface DailyDao {
 
     @Transaction
     suspend fun clear() {
+        clearUsage()
+        clearWalks()
+        clearSteps()
+        clearFocus()
+        clearPlaces()
+        clearMedia()
         clearJournal()
         clearSleep()
         clearSessions()

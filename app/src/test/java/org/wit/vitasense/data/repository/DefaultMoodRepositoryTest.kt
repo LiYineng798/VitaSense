@@ -76,6 +76,9 @@ private class FakeMoodRecordDao : MoodRecordDao {
         rows += entity
     }
 
+    override suspend fun deleteMedia(id: Long) = Unit
+    override suspend fun deletePlace(id: Long) = Unit
+    override suspend fun tombstone(id: Long, deletedAt: Long) = Unit
     override suspend fun markDeleted(id: Long, deletedAt: Long) {
         markDeletedId = id
         this.deletedAt = deletedAt

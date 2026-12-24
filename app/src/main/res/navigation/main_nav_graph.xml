@@ -63,4 +63,11 @@
     <fragment android:id="@+id/experimentsFragment" android:name="org.wit.vitasense.ui.daily.ExperimentsFragment" android:label="Experiments" />
     <fragment android:id="@+id/calmFragment" android:name="org.wit.vitasense.ui.daily.CalmFragment" android:label="Calm space" />
     <fragment android:id="@+id/privacyFragment" android:name="org.wit.vitasense.ui.daily.PrivacyFragment" android:label="Privacy" />
+    <fragment android:id="@+id/activityFragment" android:name="org.wit.vitasense.ui.daily.ActivityFragment" android:label="Activity" />
+    <fragment android:id="@+id/walkFragment" android:name="org.wit.vitasense.ui.daily.WalkFragment" android:label="Walk" />
+    <fragment android:id="@+id/moodMapFragment" android:name="org.wit.vitasense.ui.daily.MoodMapFragment" android:label="MoodMap" />
+    <fragment android:id="@+id/focusFragment" android:name="org.wit.vitasense.ui.daily.FocusFragment" android:label="Focus" />
+    <fragment android:id="@+id/trainingFragment" android:name="org.wit.vitasense.ui.daily.TrainingFragment" android:label="Focus training" />
+    <fragment android:id="@+id/screenTimeFragment" android:name="org.wit.vitasense.ui.daily.ScreenTimeFragment" android:label="ScreenTime" />
+    <fragment android:id="@+id/entryFragment" android:name="org.wit.vitasense.ui.daily.EntryFragment" android:label="Entry" />
 </navigation>

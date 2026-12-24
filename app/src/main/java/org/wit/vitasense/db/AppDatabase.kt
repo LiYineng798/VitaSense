@@ -25,6 +25,7 @@ import org.wit.vitasense.db.entity.SleepRecordEntity
 
 @Database(
     entities = [
+        StepDay::class, Walk::class, Fix::class, Place::class, Media::class, FocusBlock::class, ScreenNight::class,
         JournalDetail::class, SleepDetail::class, CalmSession::class,
         Experiment::class, ExperimentDay::class,
         org.wit.vitasense.db.entity.TrustedContactEntity::class,
@@ -40,7 +41,7 @@ import org.wit.vitasense.db.entity.SleepRecordEntity
         AiChatSessionEntity::class,
         AiChatMessageEntity::class,
     ],
-    version = 7,
+    version = 8,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {

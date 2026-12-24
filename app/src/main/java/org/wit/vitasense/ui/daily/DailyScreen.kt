@@ -203,7 +203,7 @@ abstract class DailyScreen(private val title: String) : Fragment(R.layout.fragme
         if (saving) return
         saving = true
         viewLifecycleOwner.lifecycleScope.launch {
-            try { block(); refresh() }
+            try { block(); if (view != null) refresh() }
             catch (e: CancellationException) { throw e }
             catch (_: Exception) { message("Could not save. Check the entry and try again.") }
             finally { saving = false }
@@ -212,6 +212,8 @@ abstract class DailyScreen(private val title: String) : Fragment(R.layout.fragme
 
     protected fun go(id: Int) = findNavController().navigate(id)
     protected fun message(text: String) { Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show() }
+
+    protected fun closeForm() { dialog?.dismiss() }
 
     protected fun form(title: String, fields: LinearLayout, action: String = "Save", submit: () -> Boolean) {
         dialog = MaterialAlertDialogBuilder(ctx).setTitle(title)

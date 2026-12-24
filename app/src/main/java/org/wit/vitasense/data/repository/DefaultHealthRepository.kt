@@ -31,6 +31,7 @@ class DefaultHealthRepository(
     private val demoImportProvider: DemoImportProvider,
     private val recomputeEngine: HealthRecomputeEngine,
     private val cloudSyncRepositoryProvider: (() -> CloudSyncRepository?)? = null,
+    private val resetActivities: suspend () -> Unit = {},
 ) : HealthRepository {
     override fun observeLatestHeartRate() = heartRateDao.observeLatest()
 
@@ -66,6 +67,7 @@ class DefaultHealthRepository(
 
     override suspend fun clearAllData() =
         withContext(Dispatchers.IO) {
+            resetActivities()
             database.withTransaction {
                 database.dailyDao().clear()
                 database.dailyDao().clearAdvice()

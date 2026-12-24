@@ -116,7 +116,7 @@
     <string name="theme_family_rose_indigo">Rose Indigo</string>
     <string name="settings_import_section">Sample data</string>
     <string name="settings_clear_all_data">Clear local health data</string>
-    <string name="settings_clear_all_message">Delete local readings, journal, practice logs and experiments? Synced data may return at sign-in.</string>
+    <string name="settings_clear_all_message">Delete readings, journals and attachments, routes, steps, focus sessions, screen summaries, practice logs and experiments? Synced data may return at sign-in.</string>
     <string name="settings_ai_section">AI Provider</string>
     <string name="settings_ai_provider_deepseek">DeepSeek</string>
     <string name="settings_ai_provider_custom">Custom OpenAI-compatible</string>

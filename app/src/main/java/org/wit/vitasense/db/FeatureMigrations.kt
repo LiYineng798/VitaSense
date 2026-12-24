@@ -4,6 +4,18 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 object FeatureMigrations {
+    val MIGRATION_7_8 = object : Migration(7, 8) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE step_days (date TEXT NOT NULL PRIMARY KEY, steps INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE walks (start INTEGER NOT NULL PRIMARY KEY, kind TEXT NOT NULL, beforeMood TEXT NOT NULL, afterMood TEXT, elapsed INTEGER NOT NULL, steps INTEGER NOT NULL, meters REAL NOT NULL, finished INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE fixes (walk INTEGER NOT NULL, time INTEGER NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL, segment INTEGER NOT NULL, PRIMARY KEY(walk,time), FOREIGN KEY(walk) REFERENCES walks(start) ON DELETE CASCADE)")
+            db.execSQL("CREATE TABLE places (cloudId TEXT NOT NULL PRIMARY KEY, lat REAL NOT NULL, lon REAL NOT NULL)")
+            db.execSQL("CREATE TABLE media (cloudId TEXT NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, bytes BLOB NOT NULL, PRIMARY KEY(cloudId,id))")
+            db.execSQL("CREATE TABLE focus_blocks (start INTEGER NOT NULL PRIMARY KEY, task TEXT NOT NULL, target INTEGER NOT NULL, spent INTEGER NOT NULL, runningSince INTEGER, finished INTEGER NOT NULL, pauses INTEGER NOT NULL, rating INTEGER)")
+            db.execSQL("CREATE TABLE screen_nights (date TEXT NOT NULL PRIMARY KEY, bedtime INTEGER NOT NULL, minutes INTEGER NOT NULL)")
+        }
+    }
+
     val MIGRATION_6_7 = object : Migration(6, 7) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("CREATE TABLE IF NOT EXISTS journal_details (cloudId TEXT NOT NULL PRIMARY KEY, intensity INTEGER NOT NULL, tags TEXT NOT NULL)")

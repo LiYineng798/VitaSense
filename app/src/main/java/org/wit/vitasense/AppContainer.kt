@@ -37,12 +37,18 @@ class AppContainer(
 
     private val database: AppDatabase by lazy {
         Room.databaseBuilder(context, AppDatabase::class.java, "vitasense.db")
-            .addMigrations(org.wit.vitasense.db.FeatureMigrations.MIGRATION_3_4, org.wit.vitasense.db.FeatureMigrations.MIGRATION_4_5, org.wit.vitasense.db.FeatureMigrations.MIGRATION_5_6, org.wit.vitasense.db.FeatureMigrations.MIGRATION_6_7)
+            .addMigrations(org.wit.vitasense.db.FeatureMigrations.MIGRATION_3_4, org.wit.vitasense.db.FeatureMigrations.MIGRATION_4_5, org.wit.vitasense.db.FeatureMigrations.MIGRATION_5_6, org.wit.vitasense.db.FeatureMigrations.MIGRATION_6_7, org.wit.vitasense.db.FeatureMigrations.MIGRATION_7_8)
             .build().also { org.wit.vitasense.widget.WidgetUpdates.observe(context, it) }
     }
 
     private val demoImportProvider: DemoImportProvider by lazy {
         DemoImportProvider()
+    }
+
+    private suspend fun resetActivities() = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
+        org.wit.vitasense.mobile.MotionService.reset()
+        org.wit.vitasense.mobile.FocusAlarm.cancel(context)
+        context.getSharedPreferences("training", 0).edit().remove("best").apply()
     }
 
     private val recomputeEngine: HealthRecomputeEngine by lazy {
@@ -84,6 +90,7 @@ class AppContainer(
 
     val cloudSyncRepository: CloudSyncRepository by lazy {
         DefaultCloudSyncRepository(
+            resetActivities = ::resetActivities,
             baseUrl = DEFAULT_AUTH_BASE_URL,
             shareNotes = { privacy.enabled("cloudNotes") },
             settingsRepository = settingsRepository,
@@ -143,6 +150,7 @@ class AppContainer(
 
     val healthRepository: HealthRepository by lazy {
         DefaultHealthRepository(
+            resetActivities = ::resetActivities,
             database = database,
             heartRateDao = database.heartRateRawSampleDao(),
             sleepRecordDao = database.sleepRecordDao(),
